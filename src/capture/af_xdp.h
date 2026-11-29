@@ -92,7 +92,7 @@ struct ls_xsk_socket {
  * \param cfg configuration struct
  * \return file descriptor of the created socket
  */
-int xsk_setup(struct ls_xsk_socket *ctx, const char *ifname, const struct ls_xsk_config cfg);
-
+int ls_xsk_setup(struct ls_xsk_socket *ctx, const char *ifname, const struct ls_xsk_config *cfg);
+void ls_xsk_close(struct ls_xsk_socket *xsk);
 #endif
 
