@@ -66,7 +66,7 @@ struct ls_xsk_umem {
   uint64_t *free_frames;  /**< stack of chunk addrs */
   uint32_t n_free;
 
-  struct ls_xsk_ring fill; /* FILL belongs to UMEM */ 
+  struct ls_xsk_ring fill_ctx; /* FILL belongs to UMEM */ 
 };
 
 struct ls_xsk_socket {
@@ -76,8 +76,8 @@ struct ls_xsk_socket {
   uint16_t bind_flags;  /**< equals 0 for now (automatic) */
   uint16_t zerocopy;    /**< 0 for copy mode and 1 for ZC mode */
 
-  struct xsk_umem *umem;
-  struct ls_xsk_ring rx;   /**< RX/TX are owned by the socket */
+  struct ls_xsk_umem umem_ctx;
+  struct ls_xsk_ring rx_ctx;   /**< RX/TX are owned by the socket */
 
   /* XDP side */
   int xsks_map_fd;      /**< XSKMAP */
